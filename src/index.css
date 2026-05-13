@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-base: #0c213c;
+  --color-accent-orange: #FF6B00;
+  --color-background-light: #f6f7f8;
+  --color-background-dark: #071526;
+
+  --font-brand: "Outfit", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+
+  --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.3);
+  --shadow-glow-orange: 0 0 30px rgba(255, 107, 0, 0.3);
+  --shadow-glow-emerald: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+@layer base {
+  body {
+    @apply font-body bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased;
+  }
+}
+
+@layer utilities {
+  .glass-dark {
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10;
+  }
+
+  .glass-box {
+    @apply bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-primary-base/5 dark:border-white/10;
+  }
+
+  .shadow-4xl {
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(1000%);
+  }
+}
+
+@keyframes subtlePulse {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scan {
+  animation: scan 3s linear infinite;
+}
+
+.shadow-glow-orange {
+  box-shadow: 0 0 40px rgba(255, 107, 0, 0.3);
+}
+
+.glass-card {
+  background: rgba(25, 37, 51, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-gradient {
+  background: linear-gradient(180deg, rgba(16, 24, 34, 0.4) 0%, rgba(16, 24, 34, 1) 100%);
+}
+
+.map-grid {
+  background-size: 30px 30px;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+.shadow-glow-emerald {
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 30s linear infinite;
+}
